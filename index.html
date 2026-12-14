@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Institut Soleil Beauté · Maquette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d2150; --text:#3f4163; --muted:#6c6e86; --line:#e5e4ee;
+  --paper:#ffffff; --soft:#f6f4f9; --sun:#b9862f; --plum:#7d2a4f;
+  --wrap:1160px; --r:2px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+h1,h2{text-wrap:balance}
+body{background:var(--paper);color:var(--ink);font-family:'Jost',system-ui,sans-serif;font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 40px}
+h1,h2,h3{font-weight:400;letter-spacing:-.01em;color:var(--ink)}
+h2{font-size:clamp(30px,3.2vw,40px);line-height:1.15}
+.label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.btn{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 26px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid var(--ink);border-radius:var(--r);transition:background .2s,color .2s;background:transparent;color:var(--ink);white-space:nowrap}
+.btn--solid{background:var(--ink);color:#fff}
+.btn--solid:hover{background:#12153a}
+.btn--ghost:hover{background:var(--ink);color:#fff}
+.btn--light{border-color:#fff;color:#fff}
+.btn--light:hover{background:#fff;color:var(--ink)}
+.link{font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.link::after{content:"→";transition:transform .2s}
+.link:hover::after{transform:translateX(3px)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+.stars{color:var(--sun);letter-spacing:1px}
+
+/* En-tête */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:19px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.sun{width:22px;height:22px;flex:none}
+nav ul{display:flex;gap:30px;list-style:none;font-size:14px;color:var(--text)}
+nav a:hover{color:var(--ink)}
+.bar .btn{height:40px;padding:0 18px;font-size:13px}
+
+/* Hero */
+.hero{padding:64px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.gnote{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--text);margin-bottom:22px;padding:7px 14px 7px 10px;border:1px solid var(--line);border-radius:40px}
+.gnote b{font-weight:500;color:var(--ink)}
+.gnote svg{width:16px;height:16px}
+.hero h1{font-size:clamp(40px,4.4vw,58px);line-height:1.08;margin-bottom:22px}
+.hero p.lead{font-size:17px;color:var(--text);max-width:30em;margin-bottom:32px}
+.hero .ctas{display:flex;align-items:center;gap:26px;margin-bottom:40px;flex-wrap:wrap}
+.stats{display:flex;gap:44px;padding-top:28px;border-top:1px solid var(--line)}
+.stats b{display:block;font-size:26px;font-weight:400;line-height:1.1;color:var(--ink)}
+.stats span{font-size:13px;color:var(--muted)}
+.hero__img{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--soft)}
+.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;transform:scale(1.06)}
+.slide.on{opacity:1;animation:kb 7s ease-out forwards}
+@keyframes kb{from{transform:scale(1.06)}to{transform:scale(1)}}
+.live{position:absolute;top:18px;left:18px;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.95);padding:8px 14px 8px 12px;border-radius:40px;font-size:13px;box-shadow:0 8px 24px -14px rgba(0,0,0,.4)}
+.live i{width:8px;height:8px;border-radius:50%;background:#2fa36b;animation:pulse 2s infinite}
+.live.closed i{background:#c9a24a;animation:none}
+.live span{color:var(--muted)}
+.live b{font-weight:500}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,163,107,.55)}70%{box-shadow:0 0 0 9px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}
+.badge{position:absolute;left:20px;bottom:20px;z-index:2;background:#fff;padding:12px 16px;font-size:13px;line-height:1.45;border-radius:var(--r);max-width:260px}
+.badge strong{display:block;font-weight:500}
+.dots{position:absolute;right:20px;bottom:24px;z-index:2;display:flex;gap:6px}
+.dots i{width:18px;height:2px;background:rgba(255,255,255,.5)}
+.dots i.on{background:#fff}
+
+section{padding:96px 0}
+.soft{background:var(--soft)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:44px}
+.head p{max-width:28em;color:var(--text)}
+
+/* Bandeau rendez-vous */
+.book{padding:0;background:var(--ink);color:#fff}
+.book .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-top:30px;padding-bottom:30px}
+.book h2{color:#fff;font-size:24px;margin-bottom:2px}
+.book p{color:#c9cbe4;font-size:14px}
+.book .acts{display:flex;gap:14px;align-items:center}
+.book .btn--sun{background:#fff;color:var(--ink);border-color:#fff}
+.book .btn--sun:hover{background:#f1eee6}
+.book .tel{font-size:15px;color:#fff;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px}
+
+/* Diagnostic */
+.diag .wrap{display:grid;grid-template-columns:360px 1fr;gap:64px;align-items:start}
+.diag .wrap>*{min-width:0}
+.diag__intro p{color:var(--text);margin-top:14px}
+.envies{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px}
+.envie{border:1px solid var(--line);background:#fff;padding:16px 14px;text-align:left;cursor:pointer;border-radius:var(--r);transition:border-color .15s,background .15s;min-height:92px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.envie:hover{border-color:var(--ink)}
+.envie[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.envie b{font-weight:500;font-size:15px;line-height:1.25}
+.envie span{font-size:12.5px;color:var(--muted);line-height:1.35}
+.envie[aria-pressed="true"] span{color:#c9cbe4}
+.res{min-height:120px}
+.res__hint{color:var(--muted);font-size:14px;border:1px dashed var(--line);padding:22px;text-align:center}
+.res__title{font-size:15px;color:var(--text);margin-bottom:14px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opt{background:#fff;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:6px;border-radius:var(--r)}
+.opt .tag{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--sun);font-weight:500}
+.opt h3{font-size:17px;line-height:1.3}
+.opt .why{font-size:13.5px;color:var(--text);flex:1}
+.opt .meta{display:flex;justify-content:space-between;font-size:14px;border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+.opt .meta b{font-weight:500}
+.opt .pl{font-size:12px;color:var(--muted)}
+.opt .btn{height:40px;font-size:13px;margin-top:8px}
+.res__note{font-size:12.5px;color:var(--muted);margin-top:14px}
+
+/* Soins */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;display:flex;flex-direction:column;border:1px solid var(--line)}
+.card__img{aspect-ratio:3/2;overflow:hidden;background:var(--soft)}
+.card__img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .card__img img{transform:scale(1.04)}
+.card__body{padding:24px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{font-size:14.5px;color:var(--text);flex:1;margin-bottom:18px}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card .price{font-size:15px;font-weight:500}
+.card .price small{display:block;font-size:12.5px;font-weight:300;color:var(--muted)}
+
+/* Valérie */
+.team .wrap{display:grid;grid-template-columns:5fr 6fr;gap:72px;align-items:center}
+.team__img{position:relative;aspect-ratio:4/5;overflow:hidden}
+.team__img img{width:100%;height:100%;object-fit:cover;object-position:60% 20%}
+.team__img figcaption{position:absolute;left:16px;bottom:16px;background:#fff;font-size:13px;padding:8px 12px}
+.team h2{margin-bottom:18px}
+.team p{color:var(--text);margin-bottom:16px;max-width:34em}
+.quote{border-left:2px solid var(--sun);padding:4px 0 4px 18px;margin:26px 0;font-size:18px;color:var(--ink);max-width:30em}
+.quote cite{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:6px}
+.marks{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 28px;margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.marks b{display:block;font-weight:500;font-size:15px}
+.marks span{font-size:13.5px;color:var(--muted)}
+
+/* Visite */
+.tour{padding-bottom:72px}
+.tour__grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:260px 260px;gap:12px}
+.tour__grid figure{position:relative;overflow:hidden;background:var(--soft);cursor:zoom-in}
+.tour__grid figure:first-child{grid-row:span 2}
+.tour__grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tour__grid figure:hover img{transform:scale(1.04)}
+.tour__grid figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.95);font-size:12.5px;padding:5px 10px}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(14,16,40,.92);display:none;align-items:center;justify-content:center;padding:40px}
+.lb.on{display:flex}
+body.lb-open .mbar,body.lb-open .chat{display:none}
+.lb img{max-width:100%;max-height:86vh;object-fit:contain}
+.lb p{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#fff;font-size:14px}
+.lb button{position:absolute;background:none;border:0;color:#fff;font-size:30px;cursor:pointer;width:52px;height:52px}
+.lb .x{top:14px;right:14px}.lb .pv{left:10px;top:50%;transform:translateY(-50%)}.lb .nx{right:10px;top:50%;transform:translateY(-50%)}
+
+/* Carte complète */
+.menu__tools{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;padding:8px 14px;font-size:13.5px;cursor:pointer;border-radius:40px;min-height:40px}
+.tab[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search{position:relative}
+.search input{font:inherit;font-size:14px;height:42px;width:260px;border:1px solid var(--line);padding:0 14px 0 38px;border-radius:40px;background:#fff;color:var(--ink)}
+.search svg{position:absolute;left:13px;top:12px;width:17px;height:17px;color:var(--muted)}
+.menu__list{background:#fff;border:1px solid var(--line);padding:8px 28px 18px;columns:2;column-gap:56px}
+.grp{break-inside:avoid;padding-top:18px}
+.grp h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:6px}
+.grp p.desc{font-size:13px;color:var(--muted);margin:-2px 0 6px}
+.it{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid #f0eff5;font-size:14.5px}
+.it span{flex:1}
+.it small{display:block;font-size:12px;color:var(--muted)}
+.it em{font-style:normal;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.it b{font-weight:500;white-space:nowrap;min-width:52px;text-align:right}
+.it mark{background:#f3e6c8;color:inherit}
+.menu__empty{padding:28px 0;color:var(--muted);display:none}
+.menu__foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:18px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+
+/* Carte cadeau */
+.gift .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.gcard{aspect-ratio:1.6/1;background:var(--ink);color:#fff;padding:32px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 30px 60px -30px rgba(29,33,80,.6)}
+.gcard::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 34px,transparent 34px 68px)}
+.gcard::after{content:"";position:absolute;width:260px;height:260px;right:-70px;top:-70px;border-radius:50%;background:radial-gradient(circle,rgba(233,186,94,.55),rgba(233,186,94,0) 70%)}
+.gcard>*{position:relative;z-index:1}
+.gcard__brand{font-family:'Cormorant Garamond',serif;letter-spacing:.2em;text-transform:uppercase;font-size:15px}
+.gcard__amt{font-size:46px;font-weight:300;line-height:1}
+.gcard__to{font-size:15px}
+.gcard__msg{font-size:14px;color:#c9cbe4;font-style:italic}
+.gift h2{margin-bottom:12px}
+.gift p.sub{color:var(--text);margin-bottom:24px}
+.amounts{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.amounts button{border:1px solid var(--line);background:#fff;padding:0 18px;height:42px;cursor:pointer;border-radius:var(--r);font-size:14px}
+.amounts button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.gform{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.gform label{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+.gform .full{grid-column:span 2}
+.gform input{font:inherit;font-size:15px;height:44px;border:1px solid var(--line);padding:0 12px;border-radius:var(--r);color:var(--ink)}
+.gift__note{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+/* Avis */
+.rv{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:stretch}
+.rv__sum{background:var(--ink);color:#fff;padding:30px;display:flex;flex-direction:column;gap:6px}
+.rv__sum .big{font-size:64px;font-weight:300;line-height:1}
+.rv__sum .stars{font-size:18px}
+.rv__sum p{color:#c9cbe4;font-size:14px}
+.rv__sum .others{margin-top:auto;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:13.5px;color:#c9cbe4;display:grid;gap:4px}
+.rv__sum .others b{color:#fff;font-weight:500}
+.rv__sum a.link{color:#fff;margin-top:14px}
+.rv__main{min-width:0}
+.rv__track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.rv__track::-webkit-scrollbar{display:none}
+.rv__card{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;background:#fff;border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:12px}
+.rv__card p{font-size:15px;color:var(--ink);flex:1}
+.rv__card footer{font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
+.rv__card footer b{font-weight:500;color:var(--ink)}
+.rv__nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.rv__dots{display:flex;gap:6px}
+.rv__dots button{width:22px;height:22px;border:0;background:none;cursor:pointer;position:relative}
+.rv__dots button::after{content:"";position:absolute;left:4px;right:4px;top:10px;height:2px;background:var(--line)}
+.rv__dots button[aria-current="true"]::after{background:var(--ink)}
+.rv__arrows{display:flex;gap:8px}
+.rv__arrows button{width:44px;height:44px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:17px}
+
+/* Infos */
+.infos .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px}
+.infos h2{margin-bottom:22px}
+.addr{font-size:17px;margin-bottom:6px}
+.infos .muted{color:var(--muted);font-size:14px;margin-bottom:22px}
+.hours{width:100%;border-collapse:collapse;font-size:15px;margin:22px 0}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right}
+.hours tr.today td{font-weight:500}
+.hours tr.today td:first-child::after{content:" · aujourd’hui";font-weight:300;color:var(--muted);font-size:13px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.status i{width:8px;height:8px;border-radius:50%;background:#2fa36b}
+.status.closed i{background:#c9a24a}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--text);font-size:14.5px;margin-top:10px}
+.map{display:block;margin-top:8px;aspect-ratio:16/9;overflow:hidden;position:relative}
+.map img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.map span{position:absolute;left:14px;bottom:14px;background:#fff;font-size:13px;padding:7px 12px}
+
+/* Final */
+.cta{position:relative;color:#fff;text-align:center;padding:120px 0;overflow:hidden}
+.cta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cta::before{content:"";position:absolute;inset:0;background:rgba(20,23,58,.72);z-index:1}
+.cta .wrap{position:relative;z-index:2}
+.cta h2{color:#fff;margin-bottom:14px}
+.cta p{color:#d9dbef;margin-bottom:30px}
+.cta .acts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta .btn--white{background:#fff;color:var(--ink);border-color:#fff}
+footer.site{padding:36px 0 40px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+footer.site .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* Assistante */
+.chat{position:fixed;right:24px;bottom:24px;z-index:40}
+.chat__fab{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border:0;height:50px;padding:0 20px;border-radius:40px;cursor:pointer;box-shadow:0 14px 30px -14px rgba(29,33,80,.7);font-size:14px}
+.chat__dot{width:8px;height:8px;border-radius:50%;background:#e9ba5e}
+.chat__panel{position:absolute;right:0;bottom:64px;width:360px;max-height:min(560px,calc(100vh - 120px));background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(29,33,80,.5);display:flex;flex-direction:column}
+.chat__panel[hidden]{display:none}
+.chat__head{padding:16px 18px;border-bottom:1px solid var(--line);position:relative}
+.chat__head b{display:block;font-weight:500}
+.chat__head span{font-size:12.5px;color:var(--muted)}
+.chat__head button{position:absolute;right:8px;top:8px;width:40px;height:40px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted)}
+.chat__log{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-height:180px}
+.msg{max-width:88%;font-size:14px;padding:10px 13px;line-height:1.45}
+.msg--bot{background:var(--soft);align-self:flex-start}
+.msg--me{background:var(--ink);color:#fff;align-self:flex-end}
+.msg a{text-decoration:underline}
+.chat__chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 12px}
+.chat__chips button{border:1px solid var(--line);background:#fff;font-size:12.5px;padding:6px 11px;border-radius:40px;cursor:pointer}
+.chat__form{display:flex;border-top:1px solid var(--line)}
+.chat__form input:focus-visible{outline:none}
+.chat__form:focus-within{box-shadow:inset 0 0 0 2px var(--sun)}
+.chat__form input{flex:1;font:inherit;font-size:14px;border:0;padding:0 16px;height:50px;color:var(--ink)}
+.chat__form button{width:52px;border:0;background:var(--ink);color:#fff;cursor:pointer;font-size:17px}
+
+/* Barre mobile */
+.mbar{display:none}
+
+@media (max-width:1100px){
+  nav ul{gap:20px}
+  .envies{grid-template-columns:repeat(2,1fr)}
+  .diag .wrap{grid-template-columns:1fr;gap:32px}
+}
+@media (max-width:980px){
+  .wrap{padding:0 28px}
+  nav{display:none}
+  .hero .wrap,.team .wrap,.gift .wrap,.infos .wrap{grid-template-columns:1fr;gap:44px}
+  .hero__img{aspect-ratio:4/3}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .rv{grid-template-columns:1fr}
+  .rv__card{flex-basis:calc((100% - 16px)/2)}
+  .opts{grid-template-columns:1fr 1fr}
+  .menu__list{columns:1}
+  .tour__grid{grid-template-columns:1fr 1fr;grid-template-rows:240px 200px 200px}
+  .tour__grid figure:first-child{grid-row:auto;grid-column:span 2}
+  .tour__grid figure:nth-child(n+6){display:none}
+}
+@media (max-width:640px){
+  body{font-size:15.5px}
+  .wrap{padding:0 20px}
+  section{padding:68px 0}
+  .bar{height:62px}
+  .brand b{font-size:15px;letter-spacing:.14em}
+  .bar .btn{display:none}
+  .hero{padding:32px 0 56px}
+  .hero__img{aspect-ratio:4/5;order:-1;margin:0 -20px}
+  .hero .wrap{gap:28px}
+  .hero .ctas{gap:18px;margin-bottom:30px}
+  .hero .ctas .btn{width:100%}
+  .stats{gap:22px;justify-content:space-between}
+  .stats b{font-size:21px}
+  .stats span{font-size:12px}
+  .head{flex-direction:column;align-items:start;gap:12px;margin-bottom:28px}
+  .book .wrap{flex-direction:column;align-items:start;gap:16px}
+  .book .acts{width:100%;flex-direction:column;align-items:stretch}
+  .book .tel{text-align:center;border:0}
+  .envies{grid-template-columns:1fr 1fr;gap:8px}
+  .envie{min-height:84px;padding:13px 12px}
+  .opts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px;gap:10px;scrollbar-width:none}
+  .opts::-webkit-scrollbar{display:none}
+  .opt{flex:0 0 82%;scroll-snap-align:start}
+  .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px;gap:12px;scrollbar-width:none}
+  .cards::-webkit-scrollbar{display:none}
+  .card{flex:0 0 82%;scroll-snap-align:start}
+  .team__img{aspect-ratio:1/1}
+  .marks{grid-template-columns:1fr}
+  .tour__grid{grid-template-rows:220px 150px 150px;gap:8px}
+  .menu__tools{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+  .menu__tools>*{min-width:0}
+  .search{display:block}
+  .search input{width:100%}
+  .rv__dots{gap:0}
+  .rv__dots button{width:16px}
+  .rv__dots button::after{left:3px;right:3px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{white-space:nowrap}
+  .menu__list{padding:4px 16px 14px;margin:0 -4px}
+  .it{font-size:14px}
+  .gform{grid-template-columns:1fr}
+  .gform .full{grid-column:auto}
+  .gcard{padding:22px}
+  .gcard__amt{font-size:38px}
+  .rv__card{flex-basis:86%}
+  .rv__sum .big{font-size:52px}
+  .cta{padding:84px 0}
+  .chat{right:0;left:0;bottom:0}
+  .chat__fab{display:none}
+  .chat__panel{position:fixed;inset:0;width:auto;max-height:none;bottom:0;border:0}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px}
+  .mbar .btn{height:46px;padding:0 10px;font-size:13.5px}
+  footer.site{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Institut Soleil Beauté, retour en haut">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="#b9862f"/><g stroke="#1d2150" stroke-width="1.3" stroke-linecap="round"><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></g></svg>
+      <b>Soleil Beauté</b>
+    </a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="#diagnostic">Trouver mon soin</a></li>
+        <li><a href="#soins">Soins</a></li>
+        <li><a href="#carte">Carte et prix</a></li>
+        <li><a href="#institut">L’institut</a></li>
+        <li><a href="#avis">Avis</a></li>
+        <li><a href="#infos">Infos</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--solid" href="https://www.planity.com/institut-soleil-beaute-75015-paris" target="_blank" rel="noopener">Réserver</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <a class="gnote" href="#avis">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        <span><b>4,5</b> <span class="stars" aria-hidden="true">★★★★★</span> · 71 avis Google</span>
+      </a>
+      <p class="label">Institut de beauté · Paris 15e · Métro Félix Faure</p>
+      <h1>Votre peau entre de bonnes mains.</h1>
+      <p class="lead">Soins du visage Esthederm, LPG visage et corps, épilations, massages. Valérie vous reçoit au 2 avenue Félix Faure, du lundi au samedi.</p>
+      <div class="ctas">
+        <a class="btn btn--solid" href="https://www.planity.com/institut-soleil-beaute-75015-paris" target="_blank" rel="noopener">Réserver en ligne</a>
+        <a class="link" href="#diagnostic">Trouver le soin qu’il me faut</a>
+      </div>
+      <div class="stats">
+        <div><b>5,0</b><span>sur Planity · 47 avis</span></div>
+        <div><b>4,7</b><span>sur Treatwell · 784 avis</span></div>
+        <div><b>90+</b><span>soins à la carte</span></div>
+      </div>
+    </div>
+    <div class="hero__img" id="hero">
+      <img class="slide on" src="img/cabine-esthederm.jpg" alt="Cabine de soin du visage, linge Institut Esthederm" style="object-position:40% 50%">
+      <img class="slide" src="img/coin-esthederm.jpg" alt="Fauteuil en velours et soins Esthederm" style="object-position:62% 50%" loading="lazy">
+      <img class="slide" src="img/boutique.jpg" alt="La boutique de l’institut" style="object-position:55% 50%" loading="lazy">
+      <img class="slide" src="img/facade.jpg" alt="La façade de l’institut, avenue Félix Faure" style="object-position:50% 50%" loading="lazy">
+      <a class="live" id="live" href="#infos"><i></i><span id="live-txt">Ouvert aujourd’hui</span><b id="live-b"></b></a>
+      <div class="badge"><strong>Institut Esthederm</strong>Soins professionnels et produits de la marque</div>
+      <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="book" aria-label="Prise de rendez-vous">
+  <div class="wrap">
+    <div>
+      <h2>Prendre rendez-vous</h2>
+      <p>En ligne 24 h/24, confirmation immédiate. Ou par téléphone, aux heures d’ouverture.</p>
+    </div>
+    <div class="acts">
+      <a class="btn btn--sun" href="https://www.planity.com/institut-soleil-beaute-75015-paris" target="_blank" rel="noopener">Réserver sur Planity</a>
+      <a class="tel" href="tel:+33144263744">01 44 26 37 44</a>
+    </div>
+  </div>
+</section>
+
+<section id="diagnostic" class="diag soft">
+  <div class="wrap">
+    <div class="diag__intro">
+      <p class="label">Trouver mon soin</p>
+      <h2>Qu’est-ce que votre peau vous demande&nbsp;?</h2>
+      <p>Choisissez votre envie : on vous propose un soin rapide, un soin complet et un soin plus poussé, avec le nom exact à choisir sur Planity.</p>
+    </div>
+    <div>
+      <div class="envies" id="envies"></div>
+      <div class="res" id="res" aria-live="polite"><p class="res__hint">Choisissez une envie ci-dessus.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="soins">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label">Nos soins</p><h2>Ce que nous proposons</h2></div>
+      <p>Des soins du visage aux épilations, tout se fait à l’institut, avec des produits professionnels.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="card__img"><img src="img/cabine-esthederm.jpg" alt="Cabine de soin du visage" loading="lazy" style="object-position:30% 60%"></div>
+        <div class="card__body"><h3>Soins du visage Esthederm</h3><p>Hydratation, peeling sur mesure, éclat, anti-âge : un protocole adapté à l’état de votre peau.</p>
+          <div class="row"><span class="price">dès 50 €<small>Éclat instantané, 35 min</small></span><a class="link" href="#carte" data-cat="visage">Voir les soins</a></div></div>
+      </article>
+      <article class="card">
+        <div class="card__img"><img src="img/lpg.jpg" alt="Appareil LPG en cabine" loading="lazy" style="object-position:70% 30%"></div>
+        <div class="card__body"><h3>LPG visage et corps</h3><p>Mobilift pour le visage, le regard et le décolleté. Endermologie pour le corps, à la séance ou en cure.</p>
+          <div class="row"><span class="price">dès 20 €<small>Soin d’une zone, 25 min</small></span><a class="link" href="#carte" data-cat="lpg-visage">Voir les soins</a></div></div>
+      </article>
+      <article class="card">
+        <div class="card__img"><img src="img/cabine-lpg.jpg" alt="Cabine de soin lumineuse" loading="lazy" style="object-position:50% 60%"></div>
+        <div class="card__body"><h3>Épilations</h3><p>Cire traditionnelle, cire boudoir pour le visage et résine pour les peaux sensibles. Pour elle et pour lui.</p>
+          <div class="row"><span class="price">dès 5 €<small>Menton ou nez, 5 min</small></span><a class="link" href="#carte" data-cat="epilations">Voir les prix</a></div></div>
+      </article>
+      <article class="card">
+        <div class="card__img"><img src="img/cabine-bleue.jpg" alt="Cabine de massage" loading="lazy" style="object-position:55% 60%"></div>
+        <div class="card__body"><h3>Massages</h3><p>Relaxant, décontracturant, bio détox aux huiles, ou massage à la bougie pour le dos.</p>
+          <div class="row"><span class="price">dès 50 €<small>Massage du dos, 50 min</small></span><a class="link" href="#carte" data-cat="massages">Voir les soins</a></div></div>
+      </article>
+      <article class="card">
+        <div class="card__img"><img src="img/coin-esthederm.jpg" alt="Coin détente de l’institut" loading="lazy" style="object-position:70% 50%"></div>
+        <div class="card__body"><h3>Regard et maquillage</h3><p>Teinture et permanente des cils, sourcils, et maquillage 1944 Paris du flash à l’événement.</p>
+          <div class="row"><span class="price">dès 15 €<small>Décoloration lèvre, 20 min</small></span><a class="link" href="#carte" data-cat="regard">Voir les soins</a></div></div>
+      </article>
+      <article class="card">
+        <div class="card__img"><img src="img/boutique.jpg" alt="Table de manucure et boutique" loading="lazy" style="object-position:48% 60%"></div>
+        <div class="card__body"><h3>Mains et pieds</h3><p>Beauté des mains et des pieds, vernis 1944 Paris vegan, simple ou semi-permanent.</p>
+          <div class="row"><span class="price">dès 15 €<small>Couper et limer, 15 min</small></span><a class="link" href="#carte" data-cat="mains">Voir les soins</a></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="institut" class="team soft">
+  <div class="wrap">
+    <figure class="team__img"><img src="img/valerie.jpg" alt="Valérie, esthéticienne et gérante de l’institut" loading="lazy"><figcaption>Valérie, gérante de l’institut</figcaption></figure>
+    <div>
+      <p class="label">L’institut</p>
+      <h2>Une adresse où l’on revient</h2>
+      <p>Valérie vous accueille dans un institut calme et soigné, à deux pas du métro Félix Faure. Chaque soin commence par un regard sur votre peau, pour choisir le bon protocole.</p>
+      <p>Elle travaille avec Cassiopée, en alternance pour son BTS esthétique.</p>
+      <blockquote class="quote">« Super institut, j’y vais depuis 20 ans et je ne changerais pour rien au monde ! »<cite>Sabine, avis Google</cite></blockquote>
+      <div class="marks">
+        <div><b>Esthederm</b><span>Soins visage professionnels et peelings personnalisés</span></div>
+        <div><b>LPG</b><span>Mobilift visage, endermologie corps</span></div>
+        <div><b>1944 Paris</b><span>Vernis vegan et maquillage</span></div>
+        <div><b>Derm Act, Janssen</b><span>Soins médico-esthétiques et anti-âge</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tour" aria-label="Visite de l’institut">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label">Visite</p><h2>Entrez, c’est par ici</h2></div>
+      <p>Touchez une photo pour l’agrandir.</p>
+    </div>
+    <div class="tour__grid" id="tour">
+      <figure data-i="0"><img src="img/accueil.jpg" alt="L’accueil, vu depuis l’entrée" loading="lazy" style="object-position:30% 50%"><figcaption>L’accueil</figcaption></figure>
+      <figure data-i="1"><img src="img/cabine-esthederm.jpg" alt="Cabine de soin du visage" loading="lazy"><figcaption>Cabine visage</figcaption></figure>
+      <figure data-i="2"><img src="img/boutique.jpg" alt="La boutique de soins" loading="lazy"><figcaption>La boutique</figcaption></figure>
+      <figure data-i="3"><img src="img/cabine-lpg.jpg" alt="Cabine équipée LPG" loading="lazy" style="object-position:60% 50%"><figcaption>Cabine LPG</figcaption></figure>
+      <figure data-i="4"><img src="img/cabine-bleue.jpg" alt="Cabine de massage" loading="lazy"><figcaption>Cabine massage</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="carte">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label">Carte et prix</p><h2>Toute la carte, en un coup d’œil</h2></div>
+      <p>Les mêmes intitulés et les mêmes prix que sur Planity : vous retrouvez votre soin en un instant.</p>
+    </div>
+    <div class="menu__tools">
+      <div class="tabs" id="tabs" role="group" aria-label="Catégories"></div>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Chercher : sourcils, peeling…" aria-label="Chercher un soin"></label>
+    </div>
+    <div class="menu__list" id="menu"></div>
+    <p class="menu__empty" id="menu-empty">Aucun soin ne correspond. Appelez-nous au <a href="tel:+33144263744">01 44 26 37 44</a>, Valérie vous conseillera.</p>
+    <div class="menu__foot"><span>Prix relevés sur Planity. Vernis : coupe et limage en supplément (10 €) si nécessaire.</span><a class="btn btn--solid" href="https://www.planity.com/institut-soleil-beaute-75015-paris" target="_blank" rel="noopener">Réserver sur Planity</a></div>
+  </div>
+</section>
+
+<section id="cadeau" class="gift soft">
+  <div class="wrap">
+    <div class="gcard" id="gcard" aria-label="Aperçu de la carte cadeau">
+      <span class="gcard__brand">Soleil Beauté</span>
+      <b class="gcard__amt" id="g-amt">100 €</b>
+      <div><span class="gcard__to" id="g-to">Pour vous</span><br><span class="gcard__msg" id="g-msg">Un moment rien que pour toi.</span></div>
+    </div>
+    <div>
+      <p class="label">Carte cadeau</p>
+      <h2>Offrez un soin</h2>
+      <p class="sub">Un anniversaire, un merci, une fête : choisissez un montant, ajoutez un mot, la carte se règle sur Planity.</p>
+      <div class="amounts" id="g-amounts"></div>
+      <div class="gform">
+        <label>Pour<input id="g-in-to" type="text" placeholder="Prénom" maxlength="24"></label>
+        <label>De la part de<input id="g-in-from" type="text" placeholder="Votre prénom" maxlength="24"></label>
+        <label class="full">Petit mot<input id="g-in-msg" type="text" placeholder="Un moment rien que pour toi." maxlength="60"></label>
+      </div>
+      <a class="btn btn--solid" href="https://www.planity.com/institut-soleil-beaute-75015-paris" target="_blank" rel="noopener">Offrir sur Planity</a>
+      <p class="gift__note">Aperçu pour la démonstration : le paiement se fait sur Planity, rubrique « Offrir ».</p>
+    </div>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label">Avis Google</p><h2>Nos clients en parlent</h2></div>
+    </div>
+    <div class="rv">
+      <div class="rv__sum">
+        <span class="big">4,5</span>
+        <span class="stars" aria-label="4,5 étoiles sur 5">★★★★<span style="opacity:.45">★</span></span>
+        <p>71 avis sur Google</p>
+        <div class="others"><span><b>5,0</b> sur Planity · 47 avis</span><span><b>4,7</b> sur Treatwell · 784 avis</span></div>
+        <a class="link" href="https://www.google.com/maps/search/?api=1&query=Institut%20Soleil%20Beaut%C3%A9%202%20avenue%20F%C3%A9lix%20Faure%20Paris" target="_blank" rel="noopener">Voir les avis</a>
+      </div>
+      <div class="rv__main">
+        <div class="rv__track" id="rv-track" tabindex="0" aria-label="Avis Google des clientes"></div>
+        <div class="rv__nav"><div class="rv__dots" id="rv-dots"></div><div class="rv__arrows"><button type="button" id="rv-prev" aria-label="Avis précédents">←</button><button type="button" id="rv-next" aria-label="Avis suivants">→</button></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="infos" class="infos soft">
+  <div class="wrap">
+    <div>
+      <h2>Nous trouver</h2>
+      <p class="addr">2 avenue Félix Faure, 75015 Paris</p>
+      <p class="muted">Métro Félix Faure (ligne 8), quartier Commerce · <a style="white-space:nowrap" href="tel:+33144263744">01 44 26 37 44</a></p>
+      <span class="status" id="status"><i></i><span id="status-txt"></span></span>
+      <table class="hours" id="hours" aria-label="Horaires d’ouverture"></table>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Institut%20Soleil%20Beaut%C3%A9%202%20avenue%20F%C3%A9lix%20Faure%20Paris" target="_blank" rel="noopener"><img src="img/facade.jpg" alt="La façade de l’institut" loading="lazy"><span>Itinéraire →</span></a>
+    </div>
+    <div class="faq">
+      <h2>Avant de venir</h2>
+      <details open><summary>Comment prendre rendez-vous ?</summary><p>En ligne sur Planity, 24 h/24, avec confirmation immédiate. Ou par téléphone au 01 44 26 37 44, aux heures d’ouverture.</p></details>
+      <details><summary>Je ne sais pas quel soin du visage choisir</summary><p>Utilisez « Trouver mon soin » plus haut, ou réservez un soin Hydra ou Pureté : le protocole s’adapte à l’état de votre peau le jour du soin.</p></details>
+      <details><summary>Les épilations sont-elles aussi pour les hommes ?</summary><p>Oui : dos, épaules ou torse, à la cire traditionnelle ou à la résine.</p></details>
+      <details><summary>Le vernis comprend-il la coupe des ongles ?</summary><p>Non : pour un vernis simple ou semi-permanent, la coupe et le limage s’ajoutent (10 €) si nécessaire. La beauté des mains et des pieds les comprend.</p></details>
+      <details><summary>Faut-il réserver une cure ?</summary><p>Certaines cures se réservent en une fois : 3 peelings, 7 soins Excellage, 10 séances Mobilift ou 12 séances LPG corps. Les prix sont dans la carte.</p></details>
+      <details><summary>Peut-on offrir un soin ?</summary><p>Oui, avec une carte cadeau à régler sur Planity, rubrique « Offrir ».</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <img src="img/accueil.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <h2>Un moment pour vous, cette semaine&nbsp;?</h2>
+    <p>Réservez en ligne en deux minutes, ou appelez Valérie.</p>
+    <div class="acts">
+      <a class="btn btn--white" href="https://www.planity.com/institut-soleil-beaute-75015-paris" target="_blank" rel="noopener">Réserver sur Planity</a>
+      <a class="btn btn--light" href="tel:+33144263744">01 44 26 37 44</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Institut Soleil Beauté · 2 avenue Félix Faure, 75015 Paris · 01 44 26 37 44</span>
+    <span>Mentions légales · Cookies</span>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn btn--ghost" href="tel:+33144263744">Appeler</a>
+  <button class="btn btn--ghost" type="button" id="m-chat">Une question</button>
+  <a class="btn btn--solid" href="https://www.planity.com/institut-soleil-beaute-75015-paris" target="_blank" rel="noopener">Réserver</a>
+</div>
+
+<div class="chat" id="chat">
+  <button class="chat__fab" id="chat-fab" type="button" aria-expanded="false" aria-controls="chat-panel"><span class="chat__dot"></span>Une question ?</button>
+  <div class="chat__panel" id="chat-panel" hidden role="dialog" aria-label="Assistante de l’institut">
+    <div class="chat__head"><b>Assistante de l’institut</b><span>Répond tout de suite, 24 h/24</span><button type="button" id="chat-close" aria-label="Fermer">×</button></div>
+    <div class="chat__log" id="chat-log" aria-live="polite"></div>
+    <div class="chat__chips" id="chat-chips"></div>
+    <form class="chat__form" id="chat-form"><input id="chat-in" type="text" placeholder="Posez votre question…" autocomplete="off" aria-label="Votre question"><button type="submit" aria-label="Envoyer">→</button></form>
+  </div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo agrandie">
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+  <button class="x" type="button" id="lb-x" aria-label="Fermer">×</button>
+  <button class="pv" type="button" id="lb-pv" aria-label="Photo précédente">‹</button>
+  <button class="nx" type="button" id="lb-nx" aria-label="Photo suivante">›</button>
+</div>
+
+<script>
+const PLANITY = "https://www.planity.com/institut-soleil-beaute-75015-paris";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Carte (relevée sur Planity le 14/12/2026) ---------- */
+const CARTE = [
+  {cat:"visage", label:"Visage", groups:[
+    {t:"Éclat instantané", d:"Nettoyage Esthederm et gestuelle de fasciathérapie : hydratation et éclat immédiat.", i:[["Soin Éclat Instantané","35 min",50]]},
+    {t:"Experte Esthederm · Le Fondamental", d:"Un soin qui s’adapte à l’état de votre peau le jour même.", i:[["Hydra","1 h",100,"Recharge la peau en eau, effet repulpant"],["Pureté","1 h",100,"Apaise les peaux sensibles"]]},
+    {t:"Experte Esthederm · Peeling personnalisé", i:[["Soin Peeling jeunesse","1 h 15",100],["Soin Peeling Anti Imperfections","1 h 15",100],["Soin Peeling Éclat","1 h 15",100]]},
+    {t:"Intensif Esthederm", i:[["Soin Intensif à la vitamine C","1 h 15",130],["Cure de 3 peelings (anti-imperfections, jeunesse ou éclat)","1 h",300]]},
+    {t:"Experte Esthederm · Excellence jeunesse", i:[["L’Esthelift","1 h 30",165,"Lifting manuel des contours du visage"],["Excellage","1 h 30",165,"Peau nourrie et redensifiée"],["Cure de soin Excellage, 7 séances","1 h 15",800]]},
+    {t:"Age Proteom · Lifting du regard", i:[["Soin liftant du regard","50 min",69],["Soin liftant du regard + 10 min de Mobilift yeux","50 min",89]]},
+    {t:"Soins coréens", i:[["Soin flash, effet immédiat","30 min",40],["Routine coréenne Pink collagène végétal 1944","30 min",55],["Soin visage coréen Pink collagène végétal 1944","1 h",95]]},
+    {t:"Académie et Janssen", i:[["Soin hydratation optimal (Académie)","1 h 15",80],["Soin du visage Hydration optimal (Aroma Académie)","1 h 30",100],["Soin oxygénant éclat à l’extrait d’abricot","1 h",80],["Soin global Longevity care visage, cou, décolleté (Janssen)","1 h 30",170]]},
+    {t:"Soins médico-esthétiques Derm Act", i:[["Face cupping pro","1 h 15",120],["Eye lift perfect","30 min",50],["Traitement cou et décolleté","30 min",60]]}
+  ]},
+  {cat:"lpg-visage", label:"LPG visage", groups:[
+    {t:"Mobilift · Soins classiques", i:[["Éclat, regard et lèvres","15 min",30],["Détox, total regard","20 min",40],["Anti-âge repulpant, fermeté, affinant","40 min",60],["Décolleté et buste","45 min",65]]},
+    {t:"Mobilift · Soins signature", i:[["Sublime regard et lèvres","40 min",60],["Rénovateur anti-âge","1 h 20",80],["Régénération cellulaire","1 h 15",145]]},
+    {t:"Mobilift · Zones et cures", i:[["Soin d’une zone","25 min",20],["Cure zone 10 min, 5 séances","20 min",100],["Cure 2 zones : ovale, sillon nasogénien, contour des lèvres","25 min",400],["Cure de 10 séances Mobilift","45 min",600]]}
+  ]},
+  {cat:"lpg-corps", label:"LPG corps", groups:[
+    {t:"Séances", i:[["Séance de 20 min","45 min",40],["Booster 30 min","45 min",60],["Booster 40 min","1 h",80],["Optimisation 30 min","45 min",60],["Optimisation L","1 h",80]]},
+    {t:"Soins signature corps", i:[["Détox","30 min",60],["Relaxation","30 min",60],["Endermopuncture","50 min",100]]},
+    {t:"Cure", i:[["Cure LPG zones, 12 séances","30 min",400]]}
+  ]},
+  {cat:"epilations", label:"Épilations", groups:[
+    {t:"Cire traditionnelle et cire boudoir", i:[["Nez","5 min",5],["Menton","5 min",5],["Lèvre","10 min",15],["Sourcils","10 min",15],["Création ligne de sourcils","15 min",20],["Joues","10 min",20],["Oreilles","10 min",15],["Aisselles","10 min",15],["Demi-bras","15 min",25],["Maillot simple","15 min",15],["Maillot brésilien","20 min",25],["Maillot semi-intégral","25 min",30],["Maillot intégral","30 min",35],["Ventre","30 min",25],["Demi-jambes","15 min",30],["Jambes complètes","20 min",50],["Dos homme","30 min",45]]},
+    {t:"Résine, peaux sensibles", i:[["Bandes arrière","5 min",15],["Demi-bras","10 min",20],["Bras entier","20 min",30],["Cuisses","30 min",20],["Demi-jambes","10 min",25],["Jambes complètes","15 min",30],["Épaules ou torse","30 min",25],["Dos homme","30 min",40]]},
+    {t:"Forfaits", i:[["3 zones","30 min",40],["Jambes complètes, maillot, aisselles","30 min",48],["Demi-jambes, maillot, bras","30 min",50],["Supplément maillot brésilien","15 min",15],["Supplément maillot semi-intégral","20 min",18],["Supplément maillot intégral","30 min",23]]}
+  ]},
+  {cat:"regard", label:"Regard et maquillage", groups:[
+    {t:"Teinture et décoloration", i:[["Teinture des cils","30 min",30],["Teinture des sourcils","25 min",20],["Permanente des cils","1 h",70],["Décoloration lèvre","20 min",15],["Décoloration bras entier","20 min",25]]},
+    {t:"Maquillage 1944 Paris", i:[["Maquillage flash","15 min",20],["Maquillage jour","30 min",40],["Maquillage cocktail","50 min",80],["Maquillage événement","1 h",100]]}
+  ]},
+  {cat:"massages", label:"Massages", groups:[
+    {t:"Massages aux huiles", d:"D-tox, Renew ou ReFirm : des huiles choisies selon l’effet recherché.", i:[["Dos","50 min",50],["Décontracturant","40 min",60],["Relaxant","1 h",100],["Bio détox","1 h",100],["Massage","1 h 45",150],["Relaxant","1 h 45",150],["Bio détox","1 h 45",150],["Décontracturant","1 h 45",150]]},
+    {t:"Rituels", i:[["Massage bougie dos","30 min",60],["Rituel gommage et massage (aromathérapie)","1 h 15",140]]}
+  ]},
+  {cat:"mains", label:"Mains et pieds", groups:[
+    {t:"Vernis 1944 Paris, vegan", i:[["Couper et limer les ongles","15 min",15],["Vernis simple","45 min",20,"Coupe et limage en supplément (10 €)"],["Vernis semi-permanent","45 min",35,"Coupe et limage en supplément (10 €)"],["Dépose","30 min",15]]},
+    {t:"Beauté des mains et des pieds (soins Esthederm)", i:[["Beauté des mains, sans vernis","45 min",50],["Beauté des pieds, sans vernis","45 min",60],["Beauté des mains + vernis simple","1 h 30",70,"Semi-permanent : + 5 €"],["Beauté des pieds + vernis simple","1 h 30",70,"Semi-permanent : + 5 €"]]}
+  ]},
+  {cat:"autres", label:"Autres", groups:[
+    {t:"Blanchiment des dents", i:[["Séance de 20 min","20 min",59],["Séance de 40 min","40 min",99],["Séance d’1 h","1 h",122]]},
+    {t:"Autobronzant", i:[["Autobronzant Académie","1 h",50]]}
+  ]}
+];
+
+const tabsEl = document.getElementById("tabs"), menuEl = document.getElementById("menu"), qEl = document.getElementById("q"), emptyEl = document.getElementById("menu-empty");
+let curCat = "visage";
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function hl(text, q){ if(!q) return esc(text); const n = norm(text), i = n.indexOf(q); if(i<0) return esc(text); return esc(text.slice(0,i))+"<mark>"+esc(text.slice(i,i+q.length))+"</mark>"+esc(text.slice(i+q.length)); }
+function renderTabs(){
+  tabsEl.innerHTML = CARTE.map(c => `<button type="button" class="tab" data-cat="${c.cat}" aria-pressed="${!qEl.value && c.cat===curCat}">${esc(c.label)}</button>`).join("");
+}
+function renderMenu(){
+  const q = norm(qEl.value.trim());
+  let html = "", count = 0;
+  CARTE.forEach(c => {
+    if(!q && c.cat !== curCat) return;
+    c.groups.forEach(g => {
+      const items = g.i.filter(it => !q || norm(it[0]+" "+g.t+" "+c.label+" "+(it[3]||"")).includes(q));
+      if(!items.length) return;
+      count += items.length;
+      html += `<div class="grp"><h3>${q ? esc(c.label)+" · " : ""}${esc(g.t)}</h3>${g.d && !q ? `<p class="desc">${esc(g.d)}</p>` : ""}` +
+        items.map(it => `<div class="it"><span>${hl(it[0],q)}${it[3] ? `<small>${esc(it[3])}</small>` : ""}</span><em>${it[1]}</em><b>${it[2]} €</b></div>`).join("") + `</div>`;
+    });
+  });
+  menuEl.innerHTML = html;
+  menuEl.style.display = count ? "" : "none";
+  emptyEl.style.display = count ? "none" : "block";
+}
+tabsEl.addEventListener("click", e => { const b = e.target.closest(".tab"); if(!b) return; curCat = b.dataset.cat; qEl.value = ""; renderTabs(); renderMenu(); });
+qEl.addEventListener("input", () => { renderTabs(); renderMenu(); });
+document.querySelectorAll("[data-cat]").forEach(a => { if(a.tagName==="A") a.addEventListener("click", () => { curCat = a.dataset.cat; qEl.value=""; renderTabs(); renderMenu(); }); });
+renderTabs(); renderMenu();
+
+/* ---------- Trouver mon soin ---------- */
+const ENVIES = [
+  {k:"eclat", t:"Un teint plus lumineux", s:"Teint terne, mine fatiguée", o:[
+    ["Rapide","Soin Éclat Instantané","Éclat instantané","35 min",50,"Peau oxygénée, teint pur, effet immédiat."],
+    ["Complet","Soin Peeling Éclat","Experte Esthederm · Peeling personnalisé","1 h 15",100,"Un peeling doux choisi pour votre peau."],
+    ["Intensif","Soin Intensif à la vitamine C","Intensif Esthederm","1 h 15",130,"Le programme le plus poussé pour l’éclat."]]},
+  {k:"hydra", t:"Une peau hydratée", s:"Peau qui tire, déshydratée", o:[
+    ["Rapide","Soin flash, effet immédiat","Soin éclat coréen","30 min",40,"Éclat et hydratation profonde en 30 minutes."],
+    ["Complet","Hydra","Experte Esthederm · Le Fondamental","1 h",100,"Recharge la peau en eau, effet repulpant immédiat."],
+    ["Intensif","Soin du visage Hydration optimal","Aroma Académie","1 h 30",100,"Un long soin pour une hydratation en profondeur."]]},
+  {k:"age", t:"Rides et fermeté", s:"Ovale, rides, relâchement", o:[
+    ["Rapide","Anti-âge repulpant, fermeté, affinant","Mobilift LPG visage · Soins classiques","40 min",60,"La technologie LPG pour raffermir et repulper."],
+    ["Complet","Soin Peeling jeunesse","Experte Esthederm · Peeling personnalisé","1 h 15",100,"Lisse les rides et relance le renouvellement de la peau."],
+    ["Intensif","L’Esthelift","Experte Esthederm · Excellence jeunesse","1 h 30",165,"Un lifting manuel qui redessine les contours du visage."]]},
+  {k:"imperf", t:"Imperfections", s:"Boutons, pores, grain de peau", o:[
+    ["Soin","Soin Peeling Anti Imperfections","Experte Esthederm · Peeling personnalisé","1 h 15",100,"Un peeling ciblé sur les imperfections."],
+    ["Cure","Cure de 3 peelings","Intensif Esthederm","3 × 1 h",300,"Trois séances pour un résultat qui dure."]]},
+  {k:"sensible", t:"Peau sensible", s:"Rougeurs, peau réactive", o:[
+    ["Soin","Pureté","Experte Esthederm · Le Fondamental","1 h",100,"Réconforte les peaux sensibles et apaise les micro-inflammations."]]},
+  {k:"regard", t:"Un regard reposé", s:"Cernes, poches, paupières", o:[
+    ["Rapide","Éclat, regard et lèvres","Mobilift LPG visage · Soins classiques","15 min",30,"Un coup d’éclat en un quart d’heure."],
+    ["Complet","Soin liftant du regard","Age Proteom · Lifting du regard","50 min",69,"Regard plus ouvert, cernes et poches visiblement réduits."],
+    ["Intensif","Soin liftant du regard + 10 min de Mobilift yeux","Age Proteom · Lifting du regard","50 min",89,"Le soin du regard, renforcé par la technologie LPG."]]},
+  {k:"corps", t:"Silhouette", s:"Cellulite, jambes lourdes", o:[
+    ["Rapide","Séance de 20 min","LPG corps · Séance de 20 min","45 min",40,"Pour découvrir l’endermologie LPG."],
+    ["Complet","Booster 30 min","LPG corps · Forfait booster","45 min",60,"Une séance plus longue, ciblée."],
+    ["Cure","Cure LPG zones, 12 séances","LPG corps · Forfait booster","12 séances",400,"Le rythme qui donne des résultats visibles."]]},
+  {k:"detente", t:"Me détendre", s:"Stress, dos tendu", o:[
+    ["Rapide","Massage bougie dos","Massages bougies","30 min",60,"La chaleur de la bougie pour dénouer le dos."],
+    ["Complet","Relaxant","Massage","1 h",100,"Un massage complet aux huiles."],
+    ["Intensif","Rituel gommage massage","Aroma Académie · Aromathérapie","1 h 15",140,"Gommage puis massage, la peau douce en prime."]]}
+];
+const envEl = document.getElementById("envies"), resEl = document.getElementById("res");
+envEl.innerHTML = ENVIES.map(e => `<button type="button" class="envie" data-k="${e.k}" aria-pressed="false"><b>${esc(e.t)}</b><span>${esc(e.s)}</span></button>`).join("");
+envEl.addEventListener("click", ev => {
+  const b = ev.target.closest(".envie"); if(!b) return;
+  envEl.querySelectorAll(".envie").forEach(x => x.setAttribute("aria-pressed", x===b));
+  const e = ENVIES.find(x => x.k === b.dataset.k);
+  resEl.innerHTML = `<p class="res__title">Pour « ${esc(e.t.toLowerCase())} », nous vous proposons :</p><div class="opts">` +
+    e.o.map(o => `<div class="opt"><span class="tag">${esc(o[0])}</span><h3>${esc(o[1])}</h3><p class="why">${esc(o[5])}</p><div class="meta"><span>${esc(o[3])}</span><b>${o[4]} €</b></div><span class="pl">Sur Planity : « ${esc(o[2])} »</span><a class="btn btn--solid" href="${PLANITY}" target="_blank" rel="noopener">Réserver</a></div>`).join("") +
+    `</div><p class="res__note">Un doute ? Valérie vous conseille au 01 44 26 37 44.</p>`;
+});
+
+/* ---------- Diaporama du haut ---------- */
+(() => {
+  const slides = [...document.querySelectorAll("#hero .slide")], dots = [...document.querySelectorAll("#hero .dots i")];
+  if(reduce || slides.length < 2) return;
+  let i = 0;
+  setInterval(() => {
+    slides[i].classList.remove("on"); dots[i].classList.remove("on");
+    i = (i+1) % slides.length;
+    slides[i].classList.add("on"); dots[i].classList.add("on");
+  }, 5500);
+})();
+
+/* ---------- Horaires et ouverture en direct (heure de Paris) ---------- */
+const HOURS = [null,[600,1140],[510,1140],[540,1140],[540,1200],[540,1140],[600,1080]]; // dim=0 ; minutes
+const DAYS = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+const fmt = m => { const h = Math.floor(m/60), mn = m%60; return h+" h"+(mn? " "+String(mn).padStart(2,"0") : ""); };
+function parisNow(){
+  const p = new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+  const wd = {"dim.":0,"lun.":1,"mar.":2,"mer.":3,"jeu.":4,"ven.":5,"sam.":6}[p.find(x=>x.type==="weekday").value];
+  return {d:wd, m: +p.find(x=>x.type==="hour").value*60 + +p.find(x=>x.type==="minute").value};
+}
+function openStatus(){
+  const n = parisNow(), h = HOURS[n.d];
+  if(h && n.m >= h[0] && n.m < h[1]) return {open:true, txt:"Ouvert", b:"jusqu’à "+fmt(h[1])};
+  for(let k=0;k<8;k++){
+    const d = (n.d+k)%7, hh = HOURS[d];
+    if(!hh) continue;
+    if(k===0 && n.m < hh[0]) return {open:false, txt:"Fermé", b:"ouvre à "+fmt(hh[0])};
+    if(k>0) return {open:false, txt:"Fermé", b:"ouvre "+(k===1?"demain":DAYS[d].toLowerCase())+" à "+fmt(hh[0])};
+  }
+}
+(() => {
+  const n = parisNow(), st = openStatus();
+  document.getElementById("hours").innerHTML = [1,2,3,4,5,6,0].map(d => `<tr class="${d===n.d?"today":""}"><td>${DAYS[d]}</td><td>${HOURS[d] ? fmt(HOURS[d][0])+" – "+fmt(HOURS[d][1]) : "Fermé"}</td></tr>`).join("");
+  document.getElementById("status").classList.toggle("closed", !st.open);
+  document.getElementById("status-txt").textContent = st.txt+" · "+st.b;
+  document.getElementById("live").classList.toggle("closed", !st.open);
+  document.getElementById("live-txt").textContent = st.open ? "Ouvert" : "Fermé";
+  document.getElementById("live-b").textContent = st.b;
+})();
+
+/* ---------- Avis Google (relevés le 14/12/2026, extraits) ---------- */
+const AVIS = [
+  ["Maélis C.","il y a un an","J’ai testé un soin du visage peeling avec un protocole parfaitement adapté à ma peau, et le résultat est bluffant ! Valérie est adorable, très professionnelle et explique tout avec douceur."],
+  ["Magdalena","il y a 2 ans","Les soins proposés sont très efficaces, personnalisés. Mon visage qui était fatigué retrouve tout son éclat."],
+  ["Isabelle","il y a un an","Valérie est formidable, gentille, souriante et toujours à l’écoute. Je la vois tous les mois depuis bientôt 10 ans et je ne m’en lasse pas."],
+  ["Amélie G.","il y a 4 ans","L’épilation rapide mais douce, c’est net, les sourcils sont parfaits : rien à dire."],
+  ["Céline L.","il y a un an","Valérie, la gérante du salon, est adorable : un accueil chaleureux, gentillesse et professionnalisme, bref parfait."],
+  ["Inès M.","il y a un an","Plus qu’un soin, un vrai moment de détente pour un résultat au top."],
+  ["Marie","il y a un an","Des soins toujours agréables, un accueil très prévenant et des conseils beauté adaptés ! Je reviens à chaque fois."],
+  ["Carole B.","il y a 2 ans","Je fréquente cet institut depuis 2015 pour des séances d’épilation et suis entièrement satisfaite."],
+  ["Lise M.","il y a 11 mois","Très belle première expérience ce matin à l’Institut Soleil Beauté, résultat incroyable et accueil très chaleureux."],
+  ["Nadia A.","il y a un an","Accueil très chaleureux. Les soins sont remarquables."],
+  ["Pascale P.","il y a un an","Super institut, très bon accueil, excellent conseil et surtout tous les soins sont de qualité."]
+];
+const track = document.getElementById("rv-track"), dotsEl = document.getElementById("rv-dots");
+track.innerHTML = AVIS.map(a => `<article class="rv__card"><span class="stars" aria-label="5 étoiles">★★★★★</span><p>« ${esc(a[2])} »</p><footer><b>${esc(a[0])}</b><span>${esc(a[1])}</span></footer></article>`).join("");
+const perView = () => { const c = track.querySelector(".rv__card"); return Math.max(1, Math.round(track.clientWidth / (c.offsetWidth + 16))); };
+const pages = () => Math.ceil(AVIS.length / perView());
+const curPage = () => Math.round(track.scrollLeft / track.clientWidth);
+function goPage(p){ const n = pages(); p = (p+n)%n; track.scrollTo({left: Math.min(p*track.clientWidth, track.scrollWidth-track.clientWidth), behavior: reduce?"auto":"smooth"}); }
+function drawDots(){ const n = pages(), c = Math.min(curPage(), n-1); dotsEl.innerHTML = Array.from({length:n},(_,i)=>`<button type="button" aria-label="Avis, page ${i+1}" ${i===c?'aria-current="true"':""}></button>`).join(""); }
+dotsEl.addEventListener("click", e => { const b = e.target.closest("button"); if(b) goPage([...dotsEl.children].indexOf(b)); });
+document.getElementById("rv-prev").onclick = () => goPage(track.scrollLeft < 5 ? pages()-1 : curPage()-1);
+document.getElementById("rv-next").onclick = () => goPage(track.scrollLeft + track.clientWidth >= track.scrollWidth - 5 ? 0 : curPage()+1);
+let rvT; track.addEventListener("scroll", () => { clearTimeout(rvT); rvT = setTimeout(drawDots, 80); });
+addEventListener("resize", drawDots); drawDots();
+let hold = false;
+["mouseenter","focusin","touchstart"].forEach(ev => track.parentElement.addEventListener(ev, () => hold = true, {passive:true}));
+["mouseleave","focusout"].forEach(ev => track.parentElement.addEventListener(ev, () => hold = false));
+if(!reduce) setInterval(() => { if(!hold && !document.hidden) document.getElementById("rv-next").click(); }, 6000);
+
+/* ---------- Carte cadeau ---------- */
+const gAmts = [50,80,100,150,200]; let gA = 100;
+const gEl = document.getElementById("g-amounts");
+const drawAmts = () => gEl.innerHTML = gAmts.map(a => `<button type="button" data-a="${a}" aria-pressed="${a===gA}">${a} €</button>`).join("");
+drawAmts();
+gEl.addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; gA = +b.dataset.a; drawAmts(); document.getElementById("g-amt").textContent = gA+" €"; });
+const gTo = document.getElementById("g-in-to"), gFrom = document.getElementById("g-in-from"), gMsg = document.getElementById("g-in-msg");
+function drawCard(){
+  const to = gTo.value.trim(), from = gFrom.value.trim();
+  document.getElementById("g-to").textContent = (to ? "Pour "+to : "Pour vous") + (from ? ", de la part de "+from : "");
+  document.getElementById("g-msg").textContent = gMsg.value.trim() || "Un moment rien que pour toi.";
+}
+[gTo,gFrom,gMsg].forEach(i => i.addEventListener("input", drawCard));
+
+/* ---------- Visite : agrandir les photos ---------- */
+const lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap");
+const TOUR = [["img/accueil.jpg","L’accueil"],["img/cabine-esthederm.jpg","Cabine de soin du visage"],["img/boutique.jpg","La boutique"],["img/cabine-lpg.jpg","Cabine équipée LPG"],["img/cabine-bleue.jpg","Cabine de massage"],["img/coin-esthederm.jpg","Le coin Esthederm"],["img/lpg.jpg","L’appareil LPG"],["img/facade.jpg","La façade, avenue Félix Faure"]];
+let li = 0, lastFocus;
+const showLb = i => { li = (i+TOUR.length)%TOUR.length; lbImg.src = TOUR[li][0]; lbImg.alt = TOUR[li][1]; lbCap.textContent = TOUR[li][1]+" · "+(li+1)+" / "+TOUR.length; };
+document.querySelectorAll("#tour figure").forEach(f => { f.tabIndex = 0; f.setAttribute("role","button"); const open = () => { lastFocus = f; showLb(+f.dataset.i); lb.classList.add("on"); document.body.classList.add("lb-open"); document.getElementById("lb-x").focus(); }; f.addEventListener("click", open); f.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); } }); });
+const closeLb = () => { lb.classList.remove("on"); document.body.classList.remove("lb-open"); lastFocus && lastFocus.focus(); };
+document.getElementById("lb-x").onclick = closeLb;
+document.getElementById("lb-pv").onclick = () => showLb(li-1);
+document.getElementById("lb-nx").onclick = () => showLb(li+1);
+lb.addEventListener("click", e => { if(e.target === lb) closeLb(); });
+addEventListener("keydown", e => { if(!lb.classList.contains("on")) return; if(e.key==="Escape") closeLb(); if(e.key==="ArrowLeft") showLb(li-1); if(e.key==="ArrowRight") showLb(li+1); });
+let tx = 0; lb.addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive:true});
+lb.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - tx; if(Math.abs(dx) > 50) showLb(li + (dx<0?1:-1)); });
+
+/* ---------- Assistante (réponses écrites d’après la carte et les horaires) ---------- */
+const chat = document.getElementById("chat-panel"), fab = document.getElementById("chat-fab"), log = document.getElementById("chat-log"), chips = document.getElementById("chat-chips");
+const RDV = `<a href="${PLANITY}" target="_blank" rel="noopener">réserver sur Planity</a>`;
+const REP = [
+  [/horaire|heure|ouvert|\bferme\b|dimanche|samedi/, () => { const s = openStatus(); return `En ce moment : ${s.txt.toLowerCase()}, ${s.b}. Du lundi au samedi : lundi 10 h – 19 h, mardi 8 h 30 – 19 h, mercredi et vendredi 9 h – 19 h, jeudi 9 h – 20 h, samedi 10 h – 18 h. Fermé le dimanche.`; }],
+  [/adresse|où|metro|métro|venir|acces|accès/, () => "2 avenue Félix Faure, 75015 Paris, au métro Félix Faure (ligne 8)."],
+  [/telephone|téléphone|appeler|numero|numéro/, () => `Au <a href="tel:+33144263744">01 44 26 37 44</a>, aux heures d’ouverture.`],
+  [/sourcil/, () => `Sourcils à la cire boudoir : 15 € (10 min). Création de la ligne : 20 €. Teinture : 20 €. Vous pouvez ${RDV}.`],
+  [/homme|torse/, () => "Oui, les hommes sont les bienvenus : dos homme 45 € à la cire (40 € à la résine), épaules ou torse 25 €. Massage du dos : 50 €."],
+  [/massage|detente|détente/, () => "Massage du dos 50 €, décontracturant 60 € (40 min), relaxant ou bio détox 100 € (1 h), 150 € (1 h 45). Massage bougie du dos : 60 €."],
+  [/maillot|jambe|aisselle|epil|épil|cire|resine|résine/, () => `Quelques prix : maillot simple 15 €, brésilien 25 €, intégral 35 €, demi-jambes 30 €, jambes complètes 50 € (à la résine : 25 € et 30 €). Forfait jambes complètes + maillot + aisselles : 48 €. Toute la carte est dans « Carte et prix ».`],
+  [/lpg|mobilift|cellulite|endermo/, () => "LPG visage (Mobilift) dès 20 € la zone, 60 € le soin anti-âge de 40 min. LPG corps dès 40 € la séance, cure de 12 séances 400 €."],
+  [/peeling|ride|anti.?age|anti-âge|eclat|éclat|hydrat|visage|esthederm/, () => `Le plus demandé : soin Éclat Instantané 50 € (35 min), Hydra ou Pureté 100 € (1 h), peelings personnalisés 100 € (1 h 15), Esthelift 165 €. « Trouver mon soin » vous aide à choisir.`],
+  [/ongle|vernis|manucure|main|pied|semi/, () => "Vernis simple 20 €, semi-permanent 35 € (coupe et limage + 10 € si besoin). Beauté des mains 50 €, des pieds 60 €, avec vernis 70 €."],
+  [/cadeau|offrir/, () => `Oui ! Une carte cadeau se règle sur Planity, rubrique « Offrir ». Un aperçu est dans la section « Carte cadeau ».`],
+  [/prix|tarif|combien|cher/, () => "Toute la carte et les prix sont dans « Carte et prix », avec une recherche. Dites-moi le soin et je vous donne le prix."],
+  [/rdv|rendez|reserv|réserv|dispo/, () => `Vous pouvez ${RDV}, 24 h/24, avec confirmation immédiate. Ou appeler le 01 44 26 37 44.`]
+];
+function say(html, me){ const d = document.createElement("div"); d.className = "msg "+(me?"msg--me":"msg--bot"); if(me) d.textContent = html; else d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; }
+function answer(q){
+  say(q, true);
+  const n = norm(q) + " " + q.toLowerCase();
+  const r = REP.find(x => x[0].test(n));
+  setTimeout(() => say(r ? r[1]() : `Je n’ai pas la réponse à cette question. Le plus simple : appeler Valérie au <a href="tel:+33144263744">01 44 26 37 44</a>, ou ${RDV}.`), 350);
+}
+const CHIPS = ["Horaires","Prix des sourcils","Soin anti-âge","Épilation homme","Carte cadeau","Prendre rendez-vous"];
+chips.innerHTML = CHIPS.map(c => `<button type="button">${esc(c)}</button>`).join("");
+chips.addEventListener("click", e => { const b = e.target.closest("button"); if(b) answer(b.textContent); });
+document.getElementById("chat-form").addEventListener("submit", e => { e.preventDefault(); const i = document.getElementById("chat-in"); const v = i.value.trim(); if(!v) return; i.value = ""; answer(v.slice(0,200)); });
+function openChat(){ chat.hidden = false; fab.setAttribute("aria-expanded","true"); if(!log.children.length) say("Bonjour ! Je réponds sur les soins, les prix, les horaires et la réservation. Que puis-je faire pour vous ?"); document.getElementById("chat-in").focus(); }
+function closeChat(){ chat.hidden = true; fab.setAttribute("aria-expanded","false"); }
+fab.onclick = () => chat.hidden ? openChat() : closeChat();
+document.getElementById("m-chat").onclick = openChat;
+document.getElementById("chat-close").onclick = closeChat;
+addEventListener("keydown", e => { if(e.key==="Escape" && !chat.hidden) closeChat(); });
+</script>
+</body>
+</html>
